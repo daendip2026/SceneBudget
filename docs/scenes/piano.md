@@ -32,7 +32,7 @@ In this scene, the performer sits facing the front camera, with the hands under 
 
 During the performance, the operator uses controls without taking the hands off the keyboard. The playing hands are tracked, so a hand that leaves the keyboard is shown leaving it.
 
-Controls use one control key, pressed with the thumb. The keyboard keys mapped to the piano keys (the playing keys) are in the letter rows. While playing the letter rows, the thumb stays on the row below and does not reach the letter keys. So four fingers play and the thumb is free.
+Controls use one control key, pressed with the thumb. The keyboard keys mapped to the piano keys (the playing keys) are in the letter rows and the number row. While the four fingers press the playing keys, the thumb stays on the bottom row, below the letter rows, and does not reach them. So four fingers play and the thumb is free.
 
 The pieces played must be playable with four fingers within the pitch range of the key mapping table. The range and the table are open (Section 7.1, item 3).
 
@@ -166,13 +166,13 @@ This section lists only the open items, risks, and possible later changes of thi
 
 #### Item 3 — Key mapping table, pitch range, and correction rule
 
-**Open:** which piano key each keyboard key plays (the mapping table), the pitch range, and the rule for choosing the finger in the correction. Placing the playing keys in the letter rows (Section 3) is decided. Because the fingers are tracked, no fixed fingering (a finger assigned to each key in advance) is needed. The open rule is how to choose, among the tracked fingers, the one the correction moves.
+**Open:** which piano key each keyboard key plays (the key mapping table), the pitch range, and the rule for choosing the finger in the correction. The rows of the playing keys are decided: the letter rows and the number row (Section 3). Because the fingers are tracked, no fixed fingering (a finger assigned to each key in advance) is needed. The open rule is how to choose, among the tracked fingers, the one the correction moves.
 
 **Effect:** the test conditions for the piano key and correction requirements of Section 4.1 are not defined.
 
 **Evidence needed for the decision:** the key layout of the keyboard and the pitch range of the pieces to be played.
 
-**Related sections:** 2; 4.1; 4.8; 6.
+**Related sections:** 2; 3; 4.1; 4.8; 6.
 
 #### Item 4 — Expression values and bones used
 
