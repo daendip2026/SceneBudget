@@ -18,5 +18,38 @@ csharp_indent_block_contents = true
 csharp_indent_braces = false
 csharp_space_after_keywords_in_control_flow_statements = true
 csharp_space_around_binary_operators = before_and_after
-csharp_preserve_single_line_blocks = false
+csharp_preserve_single_line_blocks = true
 csharp_preserve_single_line_statements = false
+
+# Naming: Microsoft .NET identifier conventions
+# (https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/identifier-names)
+dotnet_naming_rule.constant_fields_should_be_pascal_case.symbols = constant_fields
+dotnet_naming_rule.constant_fields_should_be_pascal_case.style = pascal_case
+dotnet_naming_rule.constant_fields_should_be_pascal_case.severity = warning
+
+dotnet_naming_rule.static_fields_should_have_s_prefix.symbols = private_static_fields
+dotnet_naming_rule.static_fields_should_have_s_prefix.style = s_prefix_camel_case
+dotnet_naming_rule.static_fields_should_have_s_prefix.severity = warning
+
+dotnet_naming_rule.private_fields_should_have_underscore_prefix.symbols = private_fields
+dotnet_naming_rule.private_fields_should_have_underscore_prefix.style = underscore_prefix_camel_case
+dotnet_naming_rule.private_fields_should_have_underscore_prefix.severity = warning
+
+dotnet_naming_symbols.constant_fields.applicable_kinds = field
+dotnet_naming_symbols.constant_fields.applicable_accessibilities = *
+dotnet_naming_symbols.constant_fields.required_modifiers = const
+
+dotnet_naming_symbols.private_static_fields.applicable_kinds = field
+dotnet_naming_symbols.private_static_fields.applicable_accessibilities = private, internal
+dotnet_naming_symbols.private_static_fields.required_modifiers = static
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private, internal
+
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.s_prefix_camel_case.capitalization = camel_case
+dotnet_naming_style.s_prefix_camel_case.required_prefix = s_
+
+dotnet_naming_style.underscore_prefix_camel_case.capitalization = camel_case
+dotnet_naming_style.underscore_prefix_camel_case.required_prefix = _
