@@ -1,0 +1,23 @@
+{
+  "version": "1",
+  "controlKey": "Space",
+  "keys": [
+    { "key": "Q", "note": "C4" },
+    { "key": "Digit2", "note": "C#4" },
+    { "key": "W", "note": "D4" },
+    { "key": "Digit3", "note": "D#4" },
+    { "key": "E", "note": "E4" },
+    { "key": "R", "note": "F4" },
+    { "key": "Digit5", "note": "F#4" },
+    { "key": "T", "note": "G4" },
+    { "key": "Digit6", "note": "G#4" },
+    { "key": "Y", "note": "A4" },
+    { "key": "Digit7", "note": "A#4" },
+    { "key": "U", "note": "B4" },
+    { "key": "I", "note": "C5" },
+    { "key": "Digit9", "note": "C#5" },
+    { "key": "O", "note": "D5" },
+    { "key": "Digit0", "note": "D#5" },
+    { "key": "P", "note": "E5" }
+  ]
+}
