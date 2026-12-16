@@ -292,7 +292,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
     Enabled: 0
-    m_Value: 20
+    m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
   m_StreamingVersion: 20241001
@@ -2469,10 +2469,6 @@ PrefabInstance:
     - target: {fileID: -9202605092671148497, guid: 12b11524919d45f48ae0e78305eb774a, type: 3}
       propertyPath: m_Name
       value: StagePiano88_v1
-      objectReference: {fileID: 0}
-    - target: {fileID: -9202605092671148497, guid: 12b11524919d45f48ae0e78305eb774a, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4467138112451190354, guid: 12b11524919d45f48ae0e78305eb774a, type: 3}
       propertyPath: m_LocalPosition.x
