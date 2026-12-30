@@ -20,7 +20,7 @@ All three inputs are required. A take (common PRD Section 3.1) or an assessment 
 
 The stage receives the front tracking values and the hand tracking values as two separate inputs. One tracking program (common PRD Section 2) may send both inputs, or two tracking programs may send one input each. The stage works the same way in both cases. The wrist position is a joint position as defined in Section 2 of the common PRD; this scene receives it. In this document, "key" on its own means a keyboard key.
 
-The two cameras point in perpendicular directions and their fields of view do not overlap. Because the playing hands are not visible to the front camera, the hands' movement comes from the hand tracking values. The piano key played and the sound come from the key input. At the moment a keyboard key is pressed, the finger that pressed it is moved onto the piano key mapped to that keyboard key. This is called the correction (the rule for choosing the finger is open; Section 7.1, item 3).
+Because the playing hands are not visible to the front camera, the hands' movement comes from the hand tracking values. The piano key played and the sound come from the key input. At the moment a keyboard key is pressed, the finger that pressed it is moved onto the piano key mapped to that keyboard key. This is called the correction (the rule for choosing the finger is open; Section 7.1, item 3).
 
 While a keyboard key mapped to a piano key is held down and the hand that plays it is not tracked, the stage uses the key input to move that hand's arm, wrist, and fingers, so that a finger is on that piano key. This is called the key-driven hand pose (Section 4.3). It is needed because the performer can keep playing while the stage has no tracked position for that hand. It is computed from the keys the performer actually presses. This scene has no predefined playing animation.
 
@@ -97,14 +97,14 @@ Nothing is added to Section 4.7 (optimization comparison materials).
 
 To the verification materials (common PRD Section 4.8), this scene adds the following:
 
-- the position and height of the two cameras
+- the position, height, and direction of the two cameras
 - what was played
 - the version of the key mapping table
 - the versions of the piano model and the sound data
 - the reference image of each view
 - the measurements of Section 5: jumps, the times and distances when a hand is not tracked, the time difference between sound and video, and the tracking delay
 
-The camera positions and heights and what was played are conditions that affect the tracking results.
+The camera positions, heights, and directions, and what was played are conditions that affect the tracking results.
 
 ## 5. Verification
 
@@ -133,13 +133,13 @@ The replay in a comparison run (common PRD Section 3.2) includes the playing key
 
 ## 6. Deliverables
 
-The demonstration video (common PRD Section 6) shows the three views, the cue changes, the playing hands on the piano keys, and the piano sound. Its stated recording conditions also include the position and height of the two cameras and the version of the key mapping table.
+The demonstration video (common PRD Section 6) shows the three views, the cue changes, the playing hands on the piano keys, and the piano sound. Its stated recording conditions also include the position, height, and direction of the two cameras and the version of the key mapping table.
 
 The recorded input used to repeat verification consists of the tracking values from the two cameras and the key input (playing keys and control key). It contains no camera video. How much of the recorded input is provided is open (Section 7.1, item 5).
 
 To the setup and operating instructions (common PRD Section 6), the following is added for this scene:
 
-- how to check the placement, height, and field of view of the two cameras
+- how to check the placement, height, direction, and field of view of the two cameras
 - the settings of each tracking program used
 - which key is the control key
 - how to create and change the key mapping table and the cue list
