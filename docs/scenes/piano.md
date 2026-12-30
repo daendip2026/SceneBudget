@@ -16,7 +16,7 @@ This scene uses three inputs:
 - the values tracked from the image from a camera above the keyboard, which looks down at the playing hands: wrist position, hand rotation, finger rotations, and an indication that a hand is absent (the hand tracking values)
 - the key input from the keyboard
 
-All three inputs are required. A take (common PRD Section 3.1) or an assessment run (common PRD Section 3.2) may start before the hand tracking values arrive. A take or an assessment run in which they never arrive is not accepted, and its recorded input is not used in a comparison run.
+All three inputs are required. A take (common PRD Section 3.1) or an assessment run (common PRD Section 3.2) may start before the hand tracking values arrive. A take or an assessment run in which they never arrive is not accepted. How much hand tracking loss is allowed in a take or an assessment run while playing keys are held down is open (Section 7.1, item 1). The recorded input of a take or an assessment run that is not accepted, for any reason, must not be used in a comparison run.
 
 The stage receives the front tracking values and the hand tracking values as two separate inputs. One tracking program (common PRD Section 2) may send both inputs, or two tracking programs may send one input each. The stage works the same way in both cases. The wrist position is a joint position as defined in Section 2 of the common PRD; this scene receives it. In this document, "key" on its own means a keyboard key.
 
@@ -102,7 +102,7 @@ To the verification materials (common PRD Section 4.8), this scene adds the foll
 - the version of the key mapping table
 - the versions of the piano model and the sound data
 - the reference image of each view
-- the measurements of Section 5: jumps, the times and distances when a hand is not tracked, the time difference between sound and video, and the tracking delay
+- the measurements of Section 5: jumps, the times and distances when a hand is not tracked, the key-driven hand pose periods of each hand and the total time its playing keys are held down, the time difference between sound and video, and the tracking delay
 
 The camera positions, heights, and directions, and what was played are conditions that affect the tracking results.
 
@@ -124,6 +124,13 @@ In functional verification (common PRD Section 5.2), the developer checks the fo
 In visual verification (common PRD Section 5.2), the identification criteria of Section 4.2 are checked for each of the three views. The check uses the reference image and the video during playing. For the hands-and-keys view, the video must come from actual playing.
 
 Jumps (Section 4.1) are measured in the recorded file as the distance a finger or wrist moves from one frame to the next. The file's frame rate is recorded with them. The behavior when a hand is not tracked (Section 4.3) is measured as the number of frames of the hold and of the transition. The distance per frame during the transition is measured as well. Until the allowed values are decided, the measurements and observations are recorded and the items are left as not evaluated.
+
+Hand tracking loss while playing keys are held down is measured from the recorded input (Section 4.6), because the video does not show whether the tracking or the key input moved the hand. The following are measured separately for the left hand and the right hand, with times taken from the timeline of the recorded input:
+
+- the number of periods in which the key-driven hand pose applies (the hand is not tracked while a playing key that it plays is held down), and the duration of each period
+- the total time in which at least one playing key that the hand plays is held down
+
+The rules that decide which hand plays a key are open (Section 7.1, item 3).
 
 The time difference between sound and video (Section 4.5) is measured in the recorded file. It is the difference between the moment the sound starts and the frame in which the piano key moves and the finger touches it.
 
@@ -159,15 +166,16 @@ This section lists only the open items, risks, and possible later changes of thi
 - the allowed jump (Section 4.1)
 - the hold time and transition time when a hand is not tracked, and the moment from which the hold time is counted after a key-driven hand pose (Section 4.3)
 - the allowed time difference between sound and video (Section 4.5)
+- the allowed hand tracking loss while playing keys are held down, for a take or an assessment run to be accepted (Section 2)
 
-**Effect:** the three requirements cannot be assessed, and the measurements of Section 5 remain observations only. For the key-driven hand pose, the allowed jump and the allowed time difference must be decided together. The stage learns the next key only when it is pressed, so a small allowed jump can make the finger arrive after the sound.
+**Effect:** the requirements that depend on the allowed jump (Section 4.1), the hold time and transition time (Section 4.3), and the allowed time difference (Section 4.5) cannot be assessed, and the measurements of Section 5 remain observations only. For the key-driven hand pose, the allowed jump and the allowed time difference must be decided together. The stage learns the next key only when it is pressed, so a small allowed jump can make the finger arrive after the sound. Until the allowed hand tracking loss is decided, the amount of loss cannot be used to accept or reject a take or an assessment run.
 
 **Evidence needed for the decision:**
 
 - the tracking delay and the sound-to-video time difference measured in assessment runs (Section 5)
 - the length and frequency of hand tracking losses observed in assessment runs
 
-**Related sections:** 4.1; 4.3; 4.5; 5.
+**Related sections:** 2; 4.1; 4.3; 4.5; 5.
 
 #### Item 2 — Visual appearance criteria and reference images
 
